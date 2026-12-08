@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, LayoutDashboard, MessageCircle, Route, Search, X } from "lucide-react";
+import { BookOpen, LayoutDashboard, MessageCircle, PanelLeftClose, PanelLeftOpen, Route, Search, X } from "lucide-react";
 import { StampNotifications } from "./StampNotifications";
 import { ModuleSearch } from "./ModuleSearch";
 import { AccountMenu } from "@/components/navigation/AccountMenu";
@@ -45,6 +45,24 @@ export function TraineeNavigation({ fullName, traineeCode, signOut, children }: 
 
   const [pathsSectionActive, setPathsSectionActive] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  // Restore saved desktop sidebar preference on mount
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("tbg-sidebar-collapsed") === "true") {
+        setSidebarCollapsed(true);
+      }
+    } catch { /* ignore storage restrictions */ }
+  }, []);
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed(prev => {
+      const next = !prev;
+      try { window.localStorage.setItem("tbg-sidebar-collapsed", String(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
 
   // Sync mobile bottom-bar active state with scroll / hash for Development Paths
   useEffect(() => {
@@ -153,41 +171,100 @@ export function TraineeNavigation({ fullName, traineeCode, signOut, children }: 
     <>
       <a href="#trainee-main" className="sr-only fixed left-4 top-4 z-50 rounded-md bg-beat-maroon px-4 py-3 font-semibold text-white focus:not-sr-only">Skip to content</a>
       <div className="lg:flex">
-        {/* Desktop sidebar: warm frosted parchment rail, sticky and viewport-height */}
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-beat-gold/25 bg-[#FBF8F2]/85 backdrop-blur-md lg:flex">
-          <div className="px-5 pb-5 pt-5"><Brand /></div>
-          <nav aria-label="Trainee navigation" className="min-h-0 flex-1 overflow-y-auto px-3">
-            <p className="px-2 text-[10px] font-semibold uppercase tracking-[.14em] text-beat-muted">Learn</p>
-            <ul className="mt-2 space-y-0.5">
+        {/* Desktop sidebar: warm frosted parchment rail, collapsible between full (w-60) and slim icon rail (w-[72px]) */}
+        <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-beat-gold/25 bg-[#FBF8F2]/85 backdrop-blur-md transition-[width] duration-200 ease-out lg:flex ${sidebarCollapsed ? "w-[72px]" : "w-60"}`}>
+          <div className={`flex items-center pt-5 pb-5 ${sidebarCollapsed ? "justify-center px-2" : "justify-between px-4"}`}>
+            {sidebarCollapsed ? (
+              <Link href="/trainee/dashboard" aria-label="Growth Passport dashboard" title="Growth Passport" className="flex h-9 w-9 items-center justify-center rounded-lg bg-beat-maroon text-beat-gold shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beat-gold">
+                <BookOpen aria-hidden="true" className="h-[18px] w-[18px]" />
+              </Link>
+            ) : (
+              <>
+                <Brand />
+                <button
+                  type="button"
+                  onClick={toggleSidebar}
+                  aria-label="Collapse sidebar"
+                  title="Collapse sidebar"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-beat-cocoa/70 transition-colors hover:bg-beat-maroon/5 hover:text-beat-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-gold"
+                >
+                  <PanelLeftClose aria-hidden="true" className="h-4 w-4" />
+                </button>
+              </>
+            )}
+          </div>
+          <nav aria-label="Trainee navigation" className={`min-h-0 flex-1 overflow-y-auto ${sidebarCollapsed ? "px-2" : "px-3"}`}>
+            {!sidebarCollapsed && <p className="px-2 text-[10px] font-semibold uppercase tracking-[.14em] text-beat-muted">Learn</p>}
+            <ul className={`${sidebarCollapsed ? "mt-1" : "mt-2"} space-y-1`}>
               {links.map(({ href, label, icon: Icon, active }) => <li key={href}>
-                <Link href={href} aria-current={current(active)} className={`relative flex min-h-9 items-center gap-2.5 rounded-xl px-2.5 text-[13px] transition-all ${active ? "bg-beat-maroon font-semibold text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)]" : "font-medium text-beat-cocoa hover:bg-white/80 hover:text-beat-ink"}`}>
-                  <Icon aria-hidden="true" className={`h-4 w-4 ${active ? "text-beat-gold" : "text-beat-cocoa/60"}`} />{label}
+                <Link
+                  href={href}
+                  title={sidebarCollapsed ? label : undefined}
+                  aria-label={sidebarCollapsed ? label : undefined}
+                  aria-current={current(active)}
+                  className={`relative flex min-h-9 items-center rounded-xl text-[13px] transition-all ${sidebarCollapsed ? "justify-center px-0" : "gap-2.5 px-2.5"} ${active ? "bg-beat-maroon font-semibold text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)]" : "font-medium text-beat-cocoa hover:bg-white/80 hover:text-beat-ink"}`}
+                >
+                  <Icon aria-hidden="true" className={`h-4 w-4 shrink-0 ${active ? "text-beat-gold" : "text-beat-cocoa/60"}`} />
+                  {!sidebarCollapsed && <span>{label}</span>}
                 </Link>
               </li>)}
             </ul>
-            <p className="mt-6 px-2 text-[10px] font-semibold uppercase tracking-[.14em] text-beat-muted">Paths</p>
-            <ul className="mt-2 space-y-0.5">
+            {sidebarCollapsed ? (
+              <div aria-hidden="true" className="my-3 h-px bg-beat-gold/20" />
+            ) : (
+              <p className="mt-6 px-2 text-[10px] font-semibold uppercase tracking-[.14em] text-beat-muted">Paths</p>
+            )}
+            <ul className={`${sidebarCollapsed ? "space-y-1" : "mt-2 space-y-0.5"}`}>
               {PATHS.map(path => {
                 const href = developmentPathHref(path.key);
                 const active = pathname === href;
                 return <li key={path.key}>
-                  <Link href={href} aria-current={active ? "page" : undefined} title={path.title} className={`flex min-h-8 items-center gap-2.5 rounded-xl px-2.5 text-[12.5px] transition-all ${active ? "bg-white font-semibold text-beat-ink shadow-[0_2px_8px_rgba(92,29,36,0.08)] ring-1 ring-beat-gold/30" : "text-beat-cocoa hover:bg-white/75 hover:text-beat-ink"}`}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    aria-label={sidebarCollapsed ? path.title : undefined}
+                    title={path.title}
+                    className={`flex min-h-9 items-center rounded-xl text-[12.5px] transition-all ${sidebarCollapsed ? "justify-center px-0" : "gap-2.5 px-2.5"} ${active ? "bg-white font-semibold text-beat-ink shadow-[0_2px_8px_rgba(92,29,36,0.08)] ring-1 ring-beat-gold/30" : "text-beat-cocoa hover:bg-white/75 hover:text-beat-ink"}`}
+                  >
                     <Image src={STROBI_MASCOT_MAP[path.key].imagePath} alt="" width={20} height={20} unoptimized className="h-5 w-5 shrink-0 object-contain mix-blend-multiply" />
-                    <span className="truncate">{path.title}</span>
+                    {!sidebarCollapsed && <span className="truncate">{path.title}</span>}
                   </Link>
                 </li>;
               })}
             </ul>
           </nav>
-          <div className="p-3">
-            <div className="card-tactile rounded-2xl p-3 text-center">
-              <Image src={guide.imagePath} alt="" width={64} height={64} unoptimized className="mx-auto h-14 w-14 object-contain mix-blend-multiply" />
-              <p className="mt-1 font-serif text-sm text-beat-ink">{guide.variantTitle}</p>
-              <p className="mt-0.5 text-[11px] leading-snug text-beat-cocoa">Your learning guide knows your track.</p>
-              <button type="button" onClick={openChat} className="mt-3 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-beat-maroon text-xs font-semibold text-white shadow-[0_6px_16px_rgba(92,29,36,0.22),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all hover:-translate-y-0.5 hover:bg-beat-maroon-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beat-gold">
-                <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 text-beat-gold" />Ask Strobi
-              </button>
-            </div>
+          <div className={sidebarCollapsed ? "flex flex-col items-center gap-2 p-2.5" : "p-3"}>
+            {sidebarCollapsed ? (
+              <>
+                <button
+                  type="button"
+                  onClick={openChat}
+                  aria-label="Ask Strobi"
+                  title="Ask Strobi"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-beat-maroon text-beat-gold shadow-[0_6px_16px_rgba(92,29,36,0.22)] transition-all hover:-translate-y-0.5 hover:bg-beat-maroon-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beat-gold"
+                >
+                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleSidebar}
+                  aria-label="Expand sidebar"
+                  title="Expand sidebar"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-beat-cocoa/70 transition-colors hover:bg-beat-maroon/5 hover:text-beat-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-gold"
+                >
+                  <PanelLeftOpen aria-hidden="true" className="h-4 w-4" />
+                </button>
+              </>
+            ) : (
+              <div className="card-tactile rounded-2xl p-3 text-center">
+                <Image src={guide.imagePath} alt="" width={64} height={64} unoptimized className="mx-auto h-14 w-14 object-contain mix-blend-multiply" />
+                <p className="mt-1 font-serif text-sm text-beat-ink">{guide.variantTitle}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-beat-cocoa">Your learning guide knows your track.</p>
+                <button type="button" onClick={openChat} className="mt-3 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-beat-maroon text-xs font-semibold text-white shadow-[0_6px_16px_rgba(92,29,36,0.22),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all hover:-translate-y-0.5 hover:bg-beat-maroon-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beat-gold">
+                  <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 text-beat-gold" />Ask Strobi
+                </button>
+              </div>
+            )}
           </div>
         </aside>
 

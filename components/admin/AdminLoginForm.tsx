@@ -49,7 +49,7 @@ export function AdminLoginForm() {
       <div>
         <label
           htmlFor="employeeId"
-          className="block text-xs font-bold uppercase tracking-wider text-beat-maroon mb-1.5"
+          className="block text-[11px] font-semibold uppercase tracking-[.1em] text-beat-cocoa mb-1.5"
         >
           Employee ID
         </label>
@@ -63,14 +63,14 @@ export function AdminLoginForm() {
           placeholder="e.g. EMP-1001"
           required
           disabled={isPending}
-          className="w-full rounded-xl border border-beat-border bg-beat-canvas px-4 py-3 text-sm font-semibold tracking-wider text-beat-maroon placeholder:text-beat-muted/60 focus:border-beat-gold focus:outline-none focus:ring-2 focus:ring-beat-gold/20 transition-all uppercase"
+          className="w-full rounded-xl border border-beat-gold/30 bg-white/85 px-4 py-3 text-sm font-semibold tracking-wider text-beat-ink placeholder:text-beat-muted/70 shadow-2xs focus:border-beat-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-beat-gold/20 transition-all uppercase"
         />
       </div>
 
       <div>
         <label
           htmlFor="password"
-          className="block text-xs font-bold uppercase tracking-wider text-beat-maroon mb-1.5"
+          className="block text-[11px] font-semibold uppercase tracking-[.1em] text-beat-cocoa mb-1.5"
         >
           Password
         </label>
@@ -85,7 +85,7 @@ export function AdminLoginForm() {
             placeholder="••••••••••••"
             required
             disabled={isPending}
-            className="w-full rounded-xl border border-beat-border bg-beat-canvas px-4 py-3 text-sm text-beat-maroon placeholder:text-beat-muted/60 focus:border-beat-gold focus:outline-none focus:ring-2 focus:ring-beat-gold/20 transition-all"
+            className="w-full rounded-xl border border-beat-gold/30 bg-white/85 px-4 py-3 text-sm text-beat-ink placeholder:text-beat-muted/70 shadow-2xs focus:border-beat-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-beat-gold/20 transition-all"
           />
           <KeyRound className="absolute right-3.5 top-3.5 h-4 w-4 text-beat-muted/60" />
         </div>
@@ -94,7 +94,7 @@ export function AdminLoginForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full flex items-center justify-center gap-2 rounded-xl bg-beat-maroon py-3.5 px-4 text-sm font-bold text-white shadow-sm hover:bg-beat-maroon-light active:bg-beat-maroon-dark focus:outline-none focus:ring-2 focus:ring-beat-maroon/30 transition-all disabled:opacity-70 cursor-pointer group"
+        className="w-full flex items-center justify-center gap-2 rounded-xl bg-beat-maroon py-3.5 px-4 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(92,29,36,0.24),inset_0_1px_0_rgba(255,255,255,0.18)] hover:-translate-y-0.5 hover:bg-beat-maroon-dark hover:shadow-[0_10px_24px_rgba(92,29,36,0.3)] active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-beat-gold/40 transition-all disabled:opacity-70 disabled:translate-y-0 cursor-pointer group"
       >
         {isPending ? (
           <>

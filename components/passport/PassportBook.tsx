@@ -2,9 +2,10 @@
 
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Award, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
+import { Award, BookOpen, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import type { TraineePassportViewData } from "@/lib/db/repositories/trainee";
 import { buildDynamicPassportPages, type PassportBookPage } from "@/lib/passport/book";
+import { PILLAR_ACCENT } from "@/components/trainee/dashboard/progress";
 import { PassportStamp } from "./PassportStamp";
 import { MobilePassportSlider } from "./MobilePassportSlider";
 import { PathMascot } from "./PathMascot";
@@ -19,51 +20,94 @@ function BookPage({
   data: TraineePassportViewData;
 }) {
   if (!page) {
-    return <article className="passport-page flex min-h-[440px] flex-col p-4 sm:p-7 bg-white" />;
+    return <article className="passport-page flex min-h-[480px] flex-col p-5 sm:p-8" />;
   }
+
+  const initials = data.trainee.fullName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+  const mrzName = data.trainee.fullName.toUpperCase().replace(/[^A-Z]+/g, "<").slice(0, 22);
+  const pathAccent = page.path?.path ? (PILLAR_ACCENT[page.path.path] ?? "#C29B38") : "#C29B38";
 
   return (
     <article
-      className={`passport-page flex min-h-[440px] flex-col p-4 sm:p-7 ${
-        page.kind === "cover" ? "bg-beat-maroon text-beat-gold" : "bg-white text-beat-maroon"
+      className={`passport-page relative flex min-h-[480px] flex-col p-5 sm:p-8 ${
+        page.kind === "cover" ? "passport-cover-page text-beat-gold" : "text-beat-ink"
       }`}
       aria-label={`Page ${page.number}`}
     >
       {page.kind === "cover" ? (
-        <div className="flex flex-1 flex-col items-center justify-center rounded border border-beat-gold/60 px-4 py-10 text-center">
-          <Award className="mb-6 h-14 w-14" />
-          <p className="text-[10px] uppercase tracking-[.25em]">The Bistro Group</p>
-          <h3 className="mt-4 text-2xl font-bold sm:text-4xl">
-            Growth<br />Passport
+        <div className="relative flex flex-1 flex-col items-center justify-center rounded-xl border border-beat-gold/55 px-5 py-10 text-center shadow-[inset_0_0_0_4px_rgba(66,18,24,0.6),inset_0_0_0_5px_rgba(194,155,56,0.28)]">
+          {/* Embossed gold-foil crest medallion */}
+          <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-beat-gold/50 bg-beat-gold/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_24px_rgba(0,0,0,0.25)]">
+            <Award className="h-10 w-10 text-beat-gold-light" />
+          </div>
+          <p className="text-[10px] font-semibold uppercase tracking-[.32em] text-beat-gold-light/85">
+            The Bistro Group
+          </p>
+          <h3 className="mt-4 font-serif text-3xl leading-[1.08] tracking-tight text-[#F6E4B0] sm:text-4xl">
+            Growth<br />
+            <em className="italic">Passport</em>
           </h3>
-          <div className="my-6 h-px w-16 bg-beat-gold" />
-          <p className="text-xs">Your journey. Your milestones.</p>
-          <p className="mt-8 text-[10px] uppercase tracking-widest">BEAT Development Program</p>
+          <div className="my-6 flex items-center gap-3">
+            <span className="h-px w-10 bg-beat-gold/50" />
+            <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-beat-gold-light/80" />
+            <span className="h-px w-10 bg-beat-gold/50" />
+          </div>
+          <p className="text-xs tracking-wide text-[#F6E4B0]/80">Your journey. Your milestones.</p>
+          <p className="mt-8 rounded-full border border-beat-gold/35 bg-black/15 px-3.5 py-1 text-[9px] font-semibold uppercase tracking-[.22em] text-beat-gold-light">
+            BEAT Development Program
+          </p>
         </div>
       ) : page.kind === "profile" ? (
-        <div className="flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-beat-gold">
-            Passport holder
-          </p>
-          <h3 className="mt-3 text-xl font-bold">{data.trainee.fullName}</h3>
-          <dl className="mt-6 space-y-3.5 text-xs">
+        <div className="flex flex-1 flex-col">
+          <div className="flex items-start justify-between gap-3 border-b border-beat-gold/30 pb-4">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-beat-gold-dark">
+                Official Passport Holder
+              </p>
+              <h3 className="mt-1.5 font-serif text-2xl leading-tight text-beat-ink">
+                {data.trainee.fullName}
+              </h3>
+              <p className="mt-0.5 text-xs text-beat-cocoa">
+                {data.trainee.position || data.trainee.jobRole || "BEAT Trainee"}
+              </p>
+            </div>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-beat-gold/40 bg-beat-maroon font-serif text-base text-beat-gold-light shadow-[0_6px_16px_rgba(92,29,36,0.2)]">
+              {initials}
+            </span>
+          </div>
+
+          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3.5 text-xs">
             {[
-              ["Employee ID", data.trainee.traineeCode],
-              ["Department", data.trainee.department || "Not specified"],
-              ["Position", data.trainee.position || data.trainee.jobRole || "BEAT Trainee"],
-              ["Brand", data.trainee.restaurantBrand],
-              ["Branch", data.trainee.branchLocation],
-              ["Batch", data.trainee.cohortBatch],
-            ].map(([label, value]) => (
-              <div key={label} className="flex flex-wrap justify-between gap-2 border-b border-beat-gold/20 pb-1.5">
-                <dt className="text-beat-maroon/60">{label}</dt>
-                <dd className="break-words font-semibold text-beat-maroon">{value}</dd>
+              ["Employee ID", data.trainee.traineeCode, true],
+              ["Cohort Batch", data.trainee.cohortBatch, false],
+              ["Department", data.trainee.department || "Not specified", false],
+              ["Brand", data.trainee.restaurantBrand, false],
+              ["Branch", data.trainee.branchLocation, false],
+              ["Verified", `${data.stats.verifiedCount} / ${data.stats.totalMilestones} (${data.stats.overallPercent}%)`, false],
+            ].map(([label, value, mono]) => (
+              <div key={String(label)} className="border-b border-beat-gold/20 pb-2">
+                <dt className="text-[10px] font-semibold uppercase tracking-wider text-beat-muted">{label}</dt>
+                <dd className={`mt-0.5 break-words font-semibold text-beat-ink ${mono ? "font-mono" : ""}`}>{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 border-t border-beat-gold/30 pt-3 text-xs leading-relaxed text-beat-maroon/80">
-            Personalized BEAT development paths. Each official stamp records an inspected milestone in your career journey.
+
+          <p className="mt-5 text-xs leading-relaxed text-beat-cocoa">
+            Personalized BEAT development paths. Each official gold seal records a trainer-verified milestone in your career journey.
           </p>
+
+          {/* Subtle passport machine-readable zone (MRZ) motif */}
+          <div aria-hidden="true" className="mt-auto pt-4 font-mono text-[9px] tracking-[.18em] text-beat-muted/65 select-none">
+            <p className="truncate">P&lt;TBG&lt;&lt;{mrzName}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+            <p className="truncate">{data.trainee.traineeCode}&lt;&lt;BEAT&lt;{data.stats.overallPercent}PCT&lt;&lt;&lt;&lt;&lt;&lt;</p>
+          </div>
         </div>
       ) : page.kind === "exempt_stamp" ? (
         <ExemptStampPage path={page.path} roleName={data.trainee.jobRole} />
@@ -73,25 +117,41 @@ function BookPage({
           pageNumber={page.number}
         />
       ) : (
-        <div className="flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-beat-gold">
-            Development path {String(page.track || 1).padStart(2, "0")}
-          </p>
-          <h3 className="mt-2 text-lg font-bold sm:text-xl">{page.path?.title}</h3>
-          <div className="my-4 h-px bg-beat-gold/40" />
+        <div className="flex flex-1 flex-col">
+          <div className="flex items-center justify-between gap-2">
+            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.16em]" style={{ color: pathAccent }}>
+              <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: pathAccent }} />
+              Development path {String(page.track || 1).padStart(2, "0")}
+            </p>
+            {page.path && (
+              <span className="rounded-full border border-beat-gold/30 bg-white/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-beat-cocoa">
+                {page.path.verified}/{page.path.total}
+              </span>
+            )}
+          </div>
+          <h3 className="mt-1.5 font-serif text-xl leading-snug text-beat-ink sm:text-2xl">{page.path?.title}</h3>
+          <div className="my-3.5 h-px bg-gradient-to-r from-beat-gold/50 via-beat-gold/25 to-transparent" />
           {page.kind === "path" ? (
-            <>
+            <div className="flex flex-1 flex-col">
               <PathMascot path={page.path?.path} />
-              <p className="text-sm leading-relaxed">{page.path?.description}</p>
-              <p className="mt-8 text-sm font-bold">
-                {page.path?.verified} / {page.path?.total} milestones verified
-              </p>
-              <p className="mt-3 text-xs leading-relaxed text-beat-maroon/70">
-                Practice with purpose. Reflect on your learning, then request your trainer’s verification from the dashboard.
-              </p>
-            </>
+              <p className="text-sm leading-relaxed text-beat-cocoa">{page.path?.description}</p>
+              {page.path && (
+                <div className="mt-auto pt-5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-beat-ink">
+                    <span>{page.path.verified} / {page.path.total} milestones stamped</span>
+                    <span className="tabular-nums" style={{ color: pathAccent }}>{page.path.percent}%</span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-beat-maroon/[.08]">
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${page.path.percent}%`, backgroundColor: pathAccent }} />
+                  </div>
+                  <p className="mt-3 text-[11px] leading-relaxed text-beat-muted">
+                    Practice with purpose. Reflect on your learning, then request your trainer’s verification from the dashboard.
+                  </p>
+                </div>
+              )}
+            </div>
           ) : page.milestones.length ? (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-7 pt-3">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-5 pt-2">
               {page.milestones.map((m) => (
                 <PassportStamp
                   key={m.id}
@@ -100,15 +160,15 @@ function BookPage({
               ))}
             </div>
           ) : (
-            <div className="mt-12 rounded-xl border border-dashed border-beat-gold/40 p-5 text-xs leading-relaxed">
+            <div className="mt-12 rounded-2xl border border-dashed border-beat-gold/40 bg-beat-parchment/50 p-5 text-xs leading-relaxed text-beat-cocoa">
               Space for future competencies in this development path.
             </div>
           )}
         </div>
       )}
-      <footer className="mt-6 flex justify-between border-t border-beat-gold/30 pt-3 text-[9px] uppercase tracking-wider">
+      <footer className={`mt-6 flex justify-between border-t pt-3 text-[9px] font-semibold uppercase tracking-[.16em] ${page.kind === "cover" ? "border-beat-gold/30 text-beat-gold-light/70" : "border-beat-gold/25 text-beat-muted"}`}>
         <span>BEAT · Growth Passport</span>
-        <span>{page.number}</span>
+        <span className="font-mono">{String(page.number).padStart(2, "0")}</span>
       </footer>
     </article>
   );
@@ -190,14 +250,14 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
             goTo(spread - 1);
           }
         }}
-        className="rounded-xl border border-beat-gold/25 bg-white p-4 text-beat-maroon shadow-sm sm:p-8"
+        className="card-tactile p-4 text-beat-ink sm:p-7 lg:p-8"
       >
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-xs font-bold">
-            <BookOpen className="h-4 w-4 text-beat-gold" />
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-beat-gold/30 bg-white/85 px-3 py-1 text-xs font-semibold text-beat-ink shadow-2xs">
+            <BookOpen className="h-3.5 w-3.5 text-beat-gold" />
             {pages.length}-page growth passport
           </span>
-          <span className="text-xs text-beat-maroon/60">
+          <span className="text-xs text-beat-muted">
             {desktop ? "Use arrow keys or navigation controls to flip through pages" : "Swipe left or right to turn pages. Tap a stamp to open its module."}
           </span>
         </div>
@@ -208,10 +268,10 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
             type="button"
             disabled={!!turn}
             onClick={() => goTo(0)}
-            className={`rounded-full border px-3 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40 transition-colors ${
+            className={`rounded-full border px-3.5 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40 transition-all ${
               spread === 0
-                ? "border-beat-maroon bg-beat-maroon text-white"
-                : "border-beat-gold/30 bg-beat-canvas hover:border-beat-gold"
+                ? "border-beat-maroon bg-beat-maroon text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)]"
+                : "border-beat-gold/30 bg-white/80 text-beat-cocoa hover:-translate-y-0.5 hover:border-beat-gold hover:bg-white hover:text-beat-ink"
             }`}
           >
             Passport Holder
@@ -221,6 +281,7 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
             const targetSpread = pathSpreadMap.get(path.path) ?? 1;
             const isSelected = activePathOnSpread === path.path;
             const isExempt = path.total === 0;
+            const accent = PILLAR_ACCENT[path.path] ?? "#C29B38";
 
             return (
               <button
@@ -228,12 +289,13 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
                 key={path.path}
                 disabled={!!turn}
                 onClick={() => goTo(targetSpread)}
-                className={`rounded-full border px-3 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40 transition-colors flex items-center gap-1.5 ${
+                className={`rounded-full border px-3.5 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40 transition-all flex items-center gap-1.5 ${
                   isSelected
-                    ? "border-beat-maroon bg-beat-maroon text-white"
-                    : "border-beat-gold/30 bg-beat-canvas hover:border-beat-gold"
+                    ? "border-beat-maroon bg-beat-maroon text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)]"
+                    : "border-beat-gold/30 bg-white/80 text-beat-cocoa hover:-translate-y-0.5 hover:border-beat-gold hover:bg-white hover:text-beat-ink"
                 }`}
               >
+                <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: isSelected ? "#D8B452" : accent }} />
                 <span>{path.title}</span>
                 {isExempt && (
                   <span
@@ -253,10 +315,10 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
               type="button"
               disabled={!!turn}
               onClick={() => goTo(totalSpreads - 1)}
-              className={`rounded-full border px-3 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40 transition-colors ${
+              className={`rounded-full border px-3.5 py-2 text-xs font-semibold cursor-pointer disabled:opacity-40 transition-all ${
                 spread === totalSpreads - 1
-                  ? "border-beat-maroon bg-beat-maroon text-white"
-                  : "border-beat-gold/30 bg-beat-canvas hover:border-beat-gold"
+                  ? "border-beat-maroon bg-beat-maroon text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)]"
+                  : "border-beat-gold/30 bg-white/80 text-beat-cocoa hover:-translate-y-0.5 hover:border-beat-gold hover:bg-white hover:text-beat-ink"
               }`}
             >
               Endorsements
@@ -267,8 +329,8 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
         {!desktop && <MobilePassportSlider pages={pages} renderPage={page => <BookPage page={page} data={data} />} />}
         {desktop && <>
         {/* 3D Flip-Book Spreads Container */}
-        <div className="pb-5">
-          <div className="passport-spread relative grid min-w-0 grid-cols-2 rounded-lg border border-beat-gold/40 shadow-xl">
+        <div className="pb-6 pt-1">
+          <div className="passport-spread relative grid min-w-0 grid-cols-2 overflow-hidden rounded-2xl">
             <BookPage
               page={pages[spread * 2]}
               data={data}
@@ -310,12 +372,12 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
 
 
         {/* Spread Navigation Controls */}
-        <nav aria-label="Passport pages" className="flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Passport pages" className="glass-popover mx-auto flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-full px-2.5 py-2">
           <button
             type="button"
             disabled={spread === 0 || !!turn}
             onClick={() => goTo(spread - 1)}
-            className="inline-flex items-center gap-1 rounded-lg border border-beat-gold/40 px-3 py-2 text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-beat-canvas transition-colors"
+            className="inline-flex min-h-9 items-center gap-1 rounded-full border border-beat-gold/35 bg-white/90 px-4 text-xs font-semibold text-beat-ink disabled:opacity-40 cursor-pointer transition-all hover:-translate-y-0.5 hover:bg-white"
           >
             <ChevronLeft className="h-4 w-4" />
             Previous
@@ -327,7 +389,7 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
               value={spread}
               disabled={!!turn}
               onChange={(e) => goTo(Number(e.target.value))}
-              className="rounded-lg border border-beat-gold/40 bg-white p-2 text-xs font-semibold text-beat-maroon cursor-pointer"
+              className="rounded-full border border-beat-gold/30 bg-white/90 px-3 py-1.5 text-xs font-semibold text-beat-ink cursor-pointer"
             >
               {Array.from({ length: totalSpreads }, (_, index) => (
                 <option key={index} value={index}>
@@ -341,7 +403,7 @@ export function PassportBook({ data }: { data: TraineePassportViewData }) {
             type="button"
             disabled={spread >= totalSpreads - 1 || !!turn}
             onClick={() => goTo(spread + 1)}
-            className="inline-flex items-center gap-1 rounded-lg bg-beat-maroon px-3 py-2 text-xs font-bold text-white disabled:opacity-40 cursor-pointer hover:bg-beat-maroon-dark transition-colors"
+            className="inline-flex min-h-9 items-center gap-1 rounded-full bg-beat-maroon px-4 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)] disabled:opacity-40 cursor-pointer transition-all hover:-translate-y-0.5 hover:bg-beat-maroon-dark"
           >
             Next
             <ChevronRight className="h-4 w-4" />

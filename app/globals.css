@@ -363,13 +363,51 @@ select:user-invalid {
 .passport-spread {
   perspective: 1800px;
   isolation: isolate;
+  box-shadow:
+    0 24px 54px -12px rgba(92, 29, 36, 0.22),
+    0 8px 20px -6px rgba(92, 29, 36, 0.12),
+    0 0 0 1px rgba(194, 155, 56, 0.32);
 }
+
+/* Realistic book spine crease down the center gutter */
+.passport-spread::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(92, 29, 36, 0.06) 35%,
+    rgba(35, 20, 22, 0.16) 49%,
+    rgba(255, 255, 255, 0.35) 51%,
+    rgba(92, 29, 36, 0.05) 68%,
+    transparent 100%
+  );
+}
+
 .passport-page {
   height: 100%;
-  background-image: linear-gradient(90deg, rgb(194 155 56 / 5%), transparent 10%, transparent 90%, rgb(92 29 36 / 5%));
+  background-color: #FFFDF9;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(194, 155, 56, 0.06) 0%, transparent 65%),
+    linear-gradient(90deg, rgba(194, 155, 56, 0.06), transparent 12%, transparent 88%, rgba(92, 29, 36, 0.05));
 }
+
+.passport-cover-page {
+  background-color: #5C1D24;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 30% 18%, rgba(216, 180, 82, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 70% at 85% 90%, rgba(35, 10, 14, 0.55) 0%, transparent 65%),
+    linear-gradient(155deg, #6B232B 0%, #5C1D24 48%, #421218 100%);
+}
+
 .passport-spread > .passport-page:first-child {
-  border-right: 1px solid rgb(194 155 56 / 30%);
+  border-right: 1px solid rgba(194, 155, 56, 0.32);
 }
 .passport-turn {
   z-index: 10;
