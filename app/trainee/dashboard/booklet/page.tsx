@@ -12,8 +12,8 @@ export default async function BookletPage() {
   return (
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4 py-2">
-          <div><h1 className="text-xl md:text-2xl font-semibold tracking-tight text-beat-maroon">My passport</h1><p className="mt-2 text-sm text-beat-maroon/70">Milestone stamps, trainer approvals, and reflections.</p></div>
-          <div className="text-sm text-beat-maroon"><p className="font-bold">{data.trainee.fullName}</p><p className="mt-1 text-xs text-beat-maroon/60">{data.stats.verifiedCount} of {data.stats.totalMilestones} milestones verified · {data.stats.overallPercent}% complete</p></div>
+          <div><h1 className="font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.12] tracking-[-0.02em] text-beat-ink">My passport</h1><p className="mt-2 text-sm text-beat-cocoa">Milestone stamps, trainer approvals, and reflections.</p></div>
+          <div className="text-sm text-beat-ink"><p className="font-semibold">{data.trainee.fullName}</p><p className="mt-1 text-xs text-beat-muted">{data.stats.verifiedCount} of {data.stats.totalMilestones} milestones verified · {data.stats.overallPercent}% complete</p></div>
         </div>
         <PassportBook data={data} />
         <p className="pb-6 text-center text-xs text-beat-maroon/60">Select a stamp to open its module, materials, and review details.</p>

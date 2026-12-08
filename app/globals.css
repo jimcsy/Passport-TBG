@@ -40,21 +40,292 @@
 
 :root {
   --background: #FAF8F4;
-  --foreground: #5C1D24;
+  --foreground: #231416;
   --card: #FFFFFF;
-  --card-foreground: #5C1D24;
+  --card-foreground: #231416;
   --primary: #5C1D24;
   --primary-foreground: #FFFFFF;
   --accent: #C29B38;
   --accent-foreground: #FFFFFF;
   --border: #E7DFD5;
+
+  /* Warm Tactile & Selective Glass tokens */
+  --bg-ivory: #FAF8F4;
+  --bg-parchment: #FBF6EC;
+  --text-primary: #231416;
+  --text-secondary: #5C4B4D;
+  --text-muted: #8A797B;
+  --brand-maroon: #5C1D24;
+  --brand-maroon-hover: #431218;
+  --brand-gold: #C29B38;
+  --pop-terracotta: #D96B43;
+  --pop-amber: #E5A93C;
+  --pop-crimson: #9E333E;
+  --pop-plum: #7A3B5E;
+  --pop-emerald: #2E7D5B;
+
+  /* Modern CSS: opt-in to intrinsic size keyword transitions (auto) */
+  interpolate-size: allow-keywords;
+
+  /* Browser UI theming: native controls & scrollbars in BEAT tokens */
+  accent-color: #5C1D24;
+  scrollbar-color: #8A797B #F6F0E6;
 }
 
+/* Layer 1: Warm Ivory-to-Parchment Atmosphere with Subtle Ambient Light Fields */
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background-color: var(--background);
-  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 85% 8%, rgba(229, 169, 60, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 65% at 10% 88%, rgba(217, 107, 67, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 45%, rgba(158, 51, 62, 0.05) 0%, transparent 65%),
+    linear-gradient(165deg, #FAF8F4 0%, #F6F0E6 50%, #EFE6D8 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
   font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Balanced line wrapping for headings only (progressive enhancement) */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* Layer 2: Tactile Surface (Primary Training Tracks, Passport Modules, Master Hero) */
+.card-tactile {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF6EC 100%);
+  border: 1px solid rgba(194, 155, 56, 0.28);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px rgba(92, 29, 36, 0.06),
+    0 2px 6px rgba(92, 29, 36, 0.04);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.card-tactile-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(194, 155, 56, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 14px 32px rgba(92, 29, 36, 0.09),
+    0 4px 10px rgba(92, 29, 36, 0.05);
+}
+
+/* Layer 3: Strong Frosted Glass Chrome (Floating Pill Nav, Modals, Strobi Drawer) */
+.glass-chrome {
+  background: rgba(253, 251, 247, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(194, 155, 56, 0.14),
+    0 12px 32px rgba(92, 29, 36, 0.09),
+    0 2px 8px rgba(92, 29, 36, 0.04);
+}
+
+/* Layer 3: Light Frosted Glass (Dropdown Popovers, Floating Filter Bars, Strobi FAB) */
+.glass-popover {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 6px 18px rgba(92, 29, 36, 0.08);
+}
+
+/* Top-layer <dialog> smooth entry/exit for Strobi Tips panel */
+dialog.strobi-chat-panel {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.strobi-chat-panel {
+    transform: translateY(20px);
+  }
+}
+
+dialog.strobi-chat-panel[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.strobi-chat-panel[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.strobi-chat-panel[open] {
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    dialog.strobi-chat-panel[open] {
+      transform: translateY(20px);
+    }
+  }
+}
+
+dialog.strobi-chat-panel::backdrop {
+  background-color: rgb(35 20 22 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.strobi-chat-panel[open]::backdrop {
+  background-color: rgb(35 20 22 / 0.42);
+}
+
+@starting-style {
+  dialog.strobi-chat-panel[open]::backdrop {
+    background-color: rgb(35 20 22 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.strobi-chat-panel,
+  dialog.strobi-chat-panel::backdrop {
+    transition-duration: 100ms !important;
+  }
+}
+
+/* Smooth SVG Passport Progress Ring reveal */
+.ring-svg {
+  transform: rotate(-90deg);
+}
+
+.ring-fill {
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth accordion disclosure via grid-template-rows */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Phase 2: Container Queries (size-aware-styling) for modular dashboard cards */
+.cq-hero,
+.cq-continue,
+.cq-progress {
+  container-type: inline-size;
+}
+
+/* Hero adapts Strobi placement to card width, not viewport width */
+.cq-hero-mascot-inline {
+  display: flex;
+}
+.cq-hero-mascot-side,
+.cq-hero-beak {
+  display: none;
+}
+
+@container (min-width: 500px) {
+  .cq-hero-mascot-inline {
+    display: none;
+  }
+  .cq-hero-mascot-side {
+    display: flex;
+  }
+  .cq-hero-beak {
+    display: block;
+  }
+}
+
+/* ContinueLearning adapts to its own column width instead of xl: viewport hacks */
+.cq-continue-grid {
+  display: flex;
+  flex-direction: column;
+}
+.cq-continue-aside {
+  border-top: 1px solid rgba(194, 155, 56, 0.2);
+}
+
+@container (min-width: 460px) and (max-width: 639px) {
+  .cq-continue-others {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .cq-continue-others > li {
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(194, 155, 56, 0.22);
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@container (min-width: 640px) {
+  .cq-continue-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+  .cq-continue-aside {
+    border-top: 0;
+    border-left: 1px solid rgba(194, 155, 56, 0.2);
+  }
+}
+
+/* Passport progress donut stacks cleanly if sidebar card is ever very narrow */
+.cq-progress-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@container (min-width: 240px) {
+  .cq-progress-body {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Auto-growing reflection textarea (progressive enhancement) */
+.textarea-autogrow {
+  field-sizing: content;
+  width: 100%;
+  height: auto;
+  min-block-size: 4lh;
+  max-block-size: 12lh;
+}
+
+/* Progressive edge-flip resilience for anchored dropdown panels */
+@supports (position-area: block-end) {
+  .anchored-dropdown {
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+/* Post-interaction validity styling (never flags empty required fields on initial load) */
+input:not([type="range"]):user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #9E333E;
+}
+
+/* Defer off-screen rendering for trailing directory/queue cards strictly below the fold */
+.deferred-list-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 96px;
 }
 
 /* Custom BEAT Badge & Stamp utilities */

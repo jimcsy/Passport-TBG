@@ -6,19 +6,19 @@ export function LinkedInCourses({ courses }: { courses: UpcomingCourse[] }) {
   return (
     <section aria-labelledby="linkedin-title" className="space-y-3">
       <div>
-        <h2 id="linkedin-title" className="text-base font-bold text-beat-maroon">
+        <h2 id="linkedin-title" className="font-serif text-lg text-beat-ink">
           LinkedIn Learning
         </h2>
-        <p className="mt-0.5 text-xs text-beat-maroon/60">
+        <p className="mt-0.5 text-xs text-beat-muted">
           Supplementary courses, available once the integration launches.
         </p>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {courses.map(course => (
           <article
             key={course.id}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-beat-gold/20 bg-white p-3.5 shadow-2xs transition-colors hover:border-beat-gold/40"
+            className="card-tactile card-tactile-interactive flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div className="flex items-start gap-3">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0077B5] text-xs font-bold text-white shadow-2xs">

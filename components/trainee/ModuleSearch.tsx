@@ -55,16 +55,16 @@ export function ModuleSearch() {
           if (event.key === "ArrowUp") { event.preventDefault(); setActive(value => (value - 1 + results.length) % results.length); }
           if (event.key === "Enter") { event.preventDefault(); go(results[active].id); }
         }}
-        className="h-9 w-full rounded-lg border border-beat-gold/25 bg-beat-canvas/70 pl-9 pr-3 text-[13px] text-beat-maroon placeholder:text-beat-maroon/40 transition-colors focus:border-beat-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-beat-gold/20" />
+        className="h-9 w-full rounded-full border border-beat-gold/25 bg-white/80 pl-9 pr-3 text-[13px] text-beat-ink placeholder:text-beat-muted transition-colors focus:border-beat-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-beat-gold/20" />
     </label>
-    {expanded && <ul id={listId} role="listbox" aria-label="Matching modules" className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-lg border border-beat-gold/25 bg-white py-1 shadow-lg">
+    {expanded && <ul id={listId} role="listbox" aria-label="Matching modules" className="glass-popover anchored-dropdown absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl py-1.5">
       {results.map((item, index) => <li key={item.id} id={`${listId}-${index}`} role="option" aria-selected={index === active}
         onPointerEnter={() => setActive(index)} onPointerDown={event => { event.preventDefault(); go(item.id); }}
-        className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-[13px] ${index === active ? "bg-beat-gold/10" : ""}`}>
-        <span className="min-w-0"><span className="block truncate font-medium text-beat-maroon">{item.title}</span><span className="block truncate text-[11px] text-beat-maroon/55">{DEVELOPMENT_PATHS[item.pillar]?.title}</span></span>
-        <span className="shrink-0 text-[11px] text-beat-maroon/55">{STATUS_LABEL[item.status] ?? ""}</span>
+        className={`flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2 text-[13px] transition-colors ${index === active ? "bg-beat-gold/15" : ""}`}>
+        <span className="min-w-0"><span className="block truncate font-medium text-beat-ink">{item.title}</span><span className="block truncate text-[11px] text-beat-cocoa">{DEVELOPMENT_PATHS[item.pillar]?.title}</span></span>
+        <span className="shrink-0 text-[11px] text-beat-muted">{STATUS_LABEL[item.status] ?? ""}</span>
       </li>)}
-      {!results.length && <li className="px-3 py-2.5 text-[13px] text-beat-maroon/60">No modules match “{query.trim()}”.</li>}
+      {!results.length && <li className="px-3.5 py-2.5 text-[13px] text-beat-cocoa">No modules match “{query.trim()}”.</li>}
     </ul>}
   </div>;
 }

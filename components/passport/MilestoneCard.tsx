@@ -16,14 +16,14 @@ export function MilestoneCard({ milestone }: MilestoneCardProps) {
 
   return (
     <div id={`milestone-${milestone.id}`} tabIndex={-1}
-      className={`relative rounded-lg p-5 transition-all border ${
+      className={`card-tactile relative p-5 sm:p-6 ${
         isVerified
-          ? "bg-white border-beat-gold/40 shadow-sm ring-1 ring-beat-gold/20"
+          ? "ring-1 ring-beat-gold/30"
           : isReadyForReview
-          ? "bg-beat-gold/5 border-beat-gold/30"
+          ? "border-beat-gold/45"
           : isLocked
-          ? "bg-beat-canvas/50 border-beat-border/60 opacity-60"
-          : "bg-white border-beat-border hover:border-beat-gold/50 shadow-sm"
+          ? "opacity-65"
+          : ""
       }`}
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">

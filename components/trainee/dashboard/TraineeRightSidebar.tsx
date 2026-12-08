@@ -7,7 +7,7 @@ import { BookOpen, Shuffle } from "lucide-react";
 import type { TraineePassportViewData } from "@/lib/db/repositories/trainee";
 import { STROBI_MASCOT_MAP } from "@/lib/constants/mascots";
 import { StatusIcon } from "./ProgressPrimitives";
-import { pathNumber } from "./progress";
+import { pathNumber, PILLAR_ACCENT } from "./progress";
 
 const PIT_STOP_TIPS = [
   {
@@ -69,52 +69,52 @@ export function TraineeRightSidebar({
   return (
     <aside aria-label="Trainee profile and progress" className="space-y-4 pb-12 xl:pb-0">
       {/* 1. Trainee Profile Card */}
-      <section className="rounded-2xl border border-beat-gold/25 bg-white p-4 sm:p-5 shadow-2xs">
+      <section className="card-tactile p-4 sm:p-5">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-beat-maroon text-sm font-bold text-white shadow-xs">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-beat-maroon text-sm font-bold text-white shadow-[0_6px_16px_rgba(92,29,36,0.22)]">
             {initials}
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-bold text-beat-maroon">{trainee.fullName}</h2>
-            <p className="truncate text-xs font-medium text-beat-maroon/65">
+            <h2 className="truncate font-serif text-lg leading-tight text-beat-ink">{trainee.fullName}</h2>
+            <p className="truncate text-xs font-medium text-beat-cocoa">
               {trainee.position || trainee.jobRole || "Trainee"}
             </p>
           </div>
         </div>
 
-        <dl className="mt-4 space-y-2 border-t border-beat-gold/15 pt-3.5 text-xs">
+        <dl className="mt-4 space-y-2 border-t border-beat-gold/20 pt-3.5 text-xs">
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-beat-maroon/55">Employee ID</dt>
-            <dd className="font-mono font-semibold text-beat-maroon">{trainee.traineeCode}</dd>
+            <dt className="text-beat-muted">Employee ID</dt>
+            <dd className="font-mono font-semibold text-beat-ink">{trainee.traineeCode}</dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-beat-maroon/55">Brand</dt>
-            <dd className="truncate font-semibold text-beat-maroon">{trainee.restaurantBrand}</dd>
+            <dt className="text-beat-muted">Brand</dt>
+            <dd className="truncate font-semibold text-beat-ink">{trainee.restaurantBrand}</dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-beat-maroon/55">Branch</dt>
-            <dd className="truncate font-semibold text-beat-maroon">{trainee.branchLocation}</dd>
+            <dt className="text-beat-muted">Branch</dt>
+            <dd className="truncate font-semibold text-beat-ink">{trainee.branchLocation}</dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-beat-maroon/55">Batch</dt>
-            <dd className="font-semibold text-beat-maroon">{trainee.cohortBatch}</dd>
+            <dt className="text-beat-muted">Batch</dt>
+            <dd className="font-semibold text-beat-ink">{trainee.cohortBatch}</dd>
           </div>
         </dl>
       </section>
 
       {/* 2. Passport Progress Donut Card */}
-      <section className="rounded-2xl border border-beat-gold/25 bg-white p-4 sm:p-5 shadow-2xs">
-        <h3 className="text-xs font-bold text-beat-maroon">Passport progress</h3>
+      <section className="cq-progress card-tactile p-4 sm:p-5">
+        <h3 className="text-[11px] font-semibold uppercase tracking-[.1em] text-beat-cocoa">Passport progress</h3>
 
-        <div className="mt-4 flex items-center gap-4">
+        <div className="cq-progress-body mt-4">
           {/* Donut progress ring */}
           <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
-            <svg className="h-full w-full -rotate-90 transform" viewBox="0 0 96 96">
+            <svg className="ring-svg h-full w-full" viewBox="0 0 96 96">
               <circle
                 cx="48"
                 cy="48"
                 r={radius}
-                className="stroke-beat-gold/15"
+                stroke="rgba(92, 29, 36, 0.09)"
                 strokeWidth="8"
                 fill="none"
               />
@@ -122,7 +122,7 @@ export function TraineeRightSidebar({
                 cx="48"
                 cy="48"
                 r={radius}
-                className="stroke-beat-gold transition-all duration-500 ease-out"
+                className="ring-fill stroke-beat-gold"
                 strokeWidth="8"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
@@ -131,11 +131,11 @@ export function TraineeRightSidebar({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-lg font-black tracking-tight text-beat-maroon">
+              <span className="font-serif text-xl tracking-tight text-beat-ink">
                 {stats.overallPercent}%
               </span>
-              <span className="text-[9px] font-semibold uppercase tracking-wider text-beat-maroon/55">
-                complete
+              <span className="text-[9px] font-semibold uppercase tracking-wider text-beat-muted">
+                stamped
               </span>
             </div>
           </div>
@@ -143,39 +143,39 @@ export function TraineeRightSidebar({
           {/* Counts legend */}
           <ul className="flex-1 space-y-1.5 text-xs">
             <li className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-beat-maroon/70">
+              <span className="flex items-center gap-1.5 text-beat-cocoa">
                 <StatusIcon status="VERIFIED" className="h-3 w-3" />
                 Verified
               </span>
-              <span className="font-bold tabular-nums text-beat-maroon">{counts.verified}</span>
+              <span className="font-bold tabular-nums text-beat-ink">{counts.verified}</span>
             </li>
             <li className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-beat-maroon/70">
+              <span className="flex items-center gap-1.5 text-beat-cocoa">
                 <StatusIcon status="READY_FOR_REVIEW" className="h-3 w-3" />
                 In Review
               </span>
-              <span className="font-bold tabular-nums text-beat-maroon">{counts.review}</span>
+              <span className="font-bold tabular-nums text-beat-ink">{counts.review}</span>
             </li>
             <li className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-beat-maroon/70">
+              <span className="flex items-center gap-1.5 text-beat-cocoa">
                 <StatusIcon status="IN_PROGRESS" className="h-3 w-3" />
                 In Progress
               </span>
-              <span className="font-bold tabular-nums text-beat-maroon">{counts.progress}</span>
+              <span className="font-bold tabular-nums text-beat-ink">{counts.progress}</span>
             </li>
             <li className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-beat-maroon/70">
+              <span className="flex items-center gap-1.5 text-beat-cocoa">
                 <StatusIcon status="LOCKED" className="h-3 w-3" />
                 Not Started
               </span>
-              <span className="font-bold tabular-nums text-beat-maroon">{counts.locked}</span>
+              <span className="font-bold tabular-nums text-beat-ink">{counts.locked}</span>
             </li>
           </ul>
         </div>
 
         <Link
           href="/trainee/dashboard/booklet"
-          className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-beat-gold/30 bg-beat-canvas/60 text-xs font-semibold text-beat-maroon transition-colors hover:bg-beat-gold/15"
+          className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-beat-gold/35 bg-white/80 text-xs font-semibold text-beat-ink shadow-2xs transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-sm"
         >
           <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-beat-gold" />
           Open my passport
@@ -183,34 +183,38 @@ export function TraineeRightSidebar({
       </section>
 
       {/* 3. Upcoming Milestones List */}
-      <section className="rounded-2xl border border-beat-gold/25 bg-white p-4 sm:p-5 shadow-2xs">
-        <h3 className="text-xs font-bold text-beat-maroon">Upcoming milestones</h3>
+      <section className="card-tactile p-4 sm:p-5">
+        <h3 className="text-[11px] font-semibold uppercase tracking-[.1em] text-beat-cocoa">Upcoming milestones</h3>
 
         {remainingPaths.length > 0 ? (
           <ul className="mt-3.5 divide-y divide-beat-gold/15 text-xs">
-            {remainingPaths.map(item => (
-              <li key={item.path.path} className="py-2.5 first:pt-0 last:pb-0">
-                <div className="flex items-start justify-between gap-2.5">
-                  <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-beat-gold">
-                      Path {pathNumber(item.index)}
+            {remainingPaths.map(item => {
+              const accent = PILLAR_ACCENT[item.path.path] ?? "#C29B38";
+              return (
+                <li key={item.path.path} className="py-2.5 first:pt-0 last:pb-0">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: accent }}>
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accent }} />
+                        Path {pathNumber(item.index)}
+                      </span>
+                      <p className="font-semibold text-beat-ink leading-snug">{item.path.title}</p>
+                    </div>
+                    <span className="shrink-0 rounded-full border border-beat-gold/25 bg-white/90 px-2 py-0.5 text-[11px] font-medium text-beat-cocoa">
+                      {item.remaining} left
                     </span>
-                    <p className="font-semibold text-beat-maroon leading-snug">{item.path.title}</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-beat-canvas px-2 py-0.5 text-[11px] font-medium text-beat-maroon/70">
-                    {item.remaining} left
-                  </span>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         ) : (
-          <p className="mt-2 text-xs text-beat-maroon/60">All milestones completed!</p>
+          <p className="mt-2 text-xs text-beat-muted">All milestones completed!</p>
         )}
       </section>
 
       {/* 4. Strobi's Pit-Stop Tip */}
-      <section className="relative overflow-hidden rounded-2xl border border-beat-gold/25 bg-[#FAF7F0] p-4 sm:p-5 shadow-2xs">
+      <section className="card-tactile relative overflow-hidden p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-xs font-bold text-beat-maroon">Strobi&apos;s pit-stop tip</h3>
           <button

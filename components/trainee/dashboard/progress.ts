@@ -16,7 +16,15 @@ export const pathNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 export const moduleHref = (id: string) => `/trainee/dashboard/modules/${id}`;
 
-export const ordered = (milestones: EnrichedMilestone[]) => [...milestones].sort((a, b) => a.orderIndex - b.orderIndex);
+export const PILLAR_ACCENT: Record<string, string> = {
+  ONBOARDING: "#D96B43",    // Terracotta
+  COMMUNICATION: "#E5A93C", // Amber
+  TECHNICAL: "#9E333E",     // Crimson
+  CULTURE: "#7A3B5E",       // Plum
+  LEADERSHIP: "#2E7D5B",    // Emerald
+};
+
+export const ordered = (milestones: EnrichedMilestone[]) => milestones.toSorted((a, b) => a.orderIndex - b.orderIndex);
 
 export interface LocatedMilestone {
   milestone: EnrichedMilestone;

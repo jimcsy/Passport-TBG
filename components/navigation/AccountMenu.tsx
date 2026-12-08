@@ -45,7 +45,7 @@ export function AccountMenu({ fullName, detail, label, signOut, beforeSignOut }:
       <span className="hidden max-w-36 truncate text-xs font-semibold sm:block" title={fullName}>{fullName}</span>
       <ChevronDown aria-hidden="true" className={`hidden h-3.5 w-3.5 shrink-0 transition-transform sm:block ${open ? "rotate-180" : ""}`} />
     </button>
-    {open && <div id={panelId} role="region" aria-label={label} className="absolute right-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl bg-white p-2 text-beat-maroon shadow-lg">
+    {open && <div id={panelId} role="region" aria-label={label} className="glass-popover anchored-dropdown absolute right-0 top-full z-50 mt-2.5 w-72 max-w-[calc(100vw-2rem)] rounded-2xl p-2 text-beat-ink">
       <div className="border-b border-beat-gold/20 px-3 pb-3 pt-2">
         <p className="break-words text-sm font-semibold">{fullName}</p>
         <p className="mt-1 break-words text-xs text-beat-maroon/70">{detail}</p>

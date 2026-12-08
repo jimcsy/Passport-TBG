@@ -24,7 +24,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-beat-canvas">
+    <div className="min-h-screen">
       <AdminNavigation
         admin={{
           fullName: session.fullName,

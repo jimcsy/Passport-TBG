@@ -11,7 +11,7 @@ const SEGMENT: Record<MilestoneStatus, string> = {
 
 /** One segment per milestone, coloured by status. Falls back to a stacked bar for long paths. */
 export function PathBar({ milestones, className = "" }: { milestones: EnrichedMilestone[]; className?: string }) {
-  const sorted = [...milestones].sort((a, b) => a.orderIndex - b.orderIndex);
+  const sorted = milestones.toSorted((a, b) => a.orderIndex - b.orderIndex);
   if (!sorted.length) return <span aria-hidden="true" className={`block h-1.5 rounded-full bg-beat-gold/15 ${className}`} />;
   if (sorted.length > 14) {
     const order: MilestoneStatus[] = ["VERIFIED", "READY_FOR_REVIEW", "IN_PROGRESS", "LOCKED"];

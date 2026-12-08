@@ -70,13 +70,13 @@ export function TraineeDashboard({
           {/* Development paths section */}
           <section id="development-paths" aria-labelledby="paths-title" className="space-y-3">
             <div>
-              <h2 id="paths-title" className="text-base font-bold text-beat-maroon">
+              <h2 id="paths-title" className="font-serif text-xl text-beat-ink">
                 Development paths
               </h2>
               {data.plan && (
-                <p className="mt-0.5 text-xs text-beat-maroon/65">
+                <p className="mt-0.5 text-xs text-beat-cocoa">
                   {data.plan.title}{" "}
-                  <span className="font-mono text-[10px] font-semibold text-beat-maroon/75">
+                  <span className="font-mono text-[10px] font-semibold text-beat-maroon">
                     v{data.plan.versionNumber} · {data.plan.roleIdentifier}
                   </span>{" "}
                   · {data.stats.totalMilestones} required competencies

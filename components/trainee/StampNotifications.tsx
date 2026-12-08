@@ -58,7 +58,7 @@ export function StampNotifications({ view = "popover", onOverlayChange }: { view
   }
 
   const content = <>
-      <div className="flex items-center justify-between border-b border-beat-gold/20 px-4 py-2">{view === "page" ? <h1 className="text-xl font-bold">Notifications</h1> : <h2 className="text-sm font-bold">Notifications</h2>}{view !== "page" && <button type="button" aria-label="Close notifications" onClick={() => { setOpen(false); trigger.current?.focus(); }} className="flex h-9 w-9 items-center justify-center"><X className="h-4 w-4" /></button>}</div>
+      <div className="flex items-center justify-between border-b border-beat-gold/20 px-4 py-2.5">{view === "page" ? <h1 className="font-serif text-2xl text-beat-ink">Notifications</h1> : <h2 className="font-serif text-base text-beat-ink">Notifications</h2>}{view !== "page" && <button type="button" aria-label="Close notifications" onClick={() => { setOpen(false); trigger.current?.focus(); }} className="flex h-8 w-8 items-center justify-center rounded-full text-beat-cocoa hover:bg-beat-maroon/5"><X className="h-4 w-4" /></button>}</div>
       <div className={`min-h-0 p-2 ${view === "page" ? "" : "max-h-[min(20rem,calc(100dvh-10rem))] overflow-y-auto overscroll-contain"}`}>
         {(error || openError) && <div role="alert" className="p-3 text-xs">{openError || error}<button type="button" onClick={() => void refresh()} className="ml-2 underline">Retry</button></div>}
         {loading && <p className="p-3 text-xs">Loading notifications…</p>}
@@ -73,7 +73,7 @@ export function StampNotifications({ view = "popover", onOverlayChange }: { view
 
   const celebration = award && <StampAwardModal award={award} onClose={() => { setAward(null); router.push(`/trainee/dashboard/modules/${award.moduleId}`); }} />;
   if (view === "page") return <>
-    <section aria-label="Stamp notifications" className="min-h-[calc(100svh-12rem)] rounded-xl bg-white py-3 text-beat-maroon">{content}</section>
+    <section aria-label="Stamp notifications" className="card-tactile min-h-[calc(100svh-12rem)] py-3 text-beat-ink">{content}</section>
     {celebration}
   </>;
 
@@ -86,7 +86,7 @@ export function StampNotifications({ view = "popover", onOverlayChange }: { view
       {unread > 0 && <span aria-hidden="true" className="absolute right-0 top-0 min-w-4 rounded-full bg-beat-maroon px-1 text-[10px] font-bold text-white">{unread > 99 ? "99+" : unread}</span>}
     </Link>}
     <span role="status" className="sr-only">{unread ? `${unread} unread stamp notifications` : "No unread stamp notifications"}</span>
-    {open && desktop && <section id={id} aria-label="Stamp notifications" className="absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-beat-gold/30 bg-white text-beat-maroon shadow-lg">{content}</section>}
+    {open && desktop && <section id={id} aria-label="Stamp notifications" className="glass-popover anchored-dropdown absolute right-0 top-full z-40 mt-2.5 w-80 max-w-[calc(100vw-2rem)] rounded-2xl text-beat-ink">{content}</section>}
     {celebration}
   </div>;
 }

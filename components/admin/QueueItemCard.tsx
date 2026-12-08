@@ -87,7 +87,7 @@ export function QueueItemCard({ item, focused = false }: QueueItemCardProps) {
   }
 
   return (
-    <div ref={panel} id={`review-${item.id}`} tabIndex={-1} className={`scroll-mt-6 outline-none focus-visible:ring-2 focus-visible:ring-beat-gold ${focused ? "ring-2 ring-beat-gold" : ""} rounded-xl bg-beat-card p-3 md:p-5 shadow-sm border border-beat-border space-y-4 hover:border-beat-gold/50 transition-all`}>
+    <div ref={panel} id={`review-${item.id}`} tabIndex={-1} className={`card-tactile scroll-mt-6 outline-none focus-visible:ring-2 focus-visible:ring-beat-gold ${focused ? "ring-2 ring-beat-gold" : ""} p-4 md:p-5 space-y-4`}>
       {/* Top Header: Trainee Identity & Submission Time */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-beat-border">
         <div className="flex flex-wrap items-center gap-2.5">

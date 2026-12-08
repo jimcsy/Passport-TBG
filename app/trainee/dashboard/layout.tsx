@@ -21,7 +21,7 @@ export default async function TraineeLayout({ children }: { children: ReactNode 
   }
 
   return (
-    <div className="min-h-screen bg-beat-canvas">
+    <div className="min-h-screen">
       <StampNotificationProvider>
         <StrobiChatHost initialState={initialChat}>
           <TraineeNavigation fullName={session.fullName} traineeCode={session.traineeCode} signOut={signOut}>

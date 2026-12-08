@@ -234,8 +234,8 @@ function StrobiTipsSession({ milestones, availability, currentNodeId, navigation
           if (clickedBackdrop) setOpen(false);
         }
       }}
-      className={`strobi-chat-panel ${hidden ? "!hidden" : ""} fixed inset-x-0 bottom-0 top-auto z-50 m-0 h-[85dvh] max-h-[85dvh] w-full max-w-none flex-col overflow-hidden rounded-t-[28px] border-t-2 border-beat-gold/30 bg-white p-0 text-beat-maroon shadow-[0_-12px_40px_rgba(0,0,0,0.25)] backdrop:bg-black/50 backdrop:backdrop-blur-xs landscape:h-[95dvh] landscape:max-h-[95dvh] md:inset-auto md:bottom-6 md:right-6 md:h-[min(42rem,calc(100dvh-3rem))] md:max-h-none md:w-[26rem] md:rounded-2xl md:border md:border-beat-gold/30 [&[open]]:flex [&:not([open])]:hidden`}>
-      <header className="shrink-0 border-b border-beat-gold/20 bg-gradient-to-b from-[#FBF8F2] to-white px-4 pb-3 pt-2 sm:pt-4">
+      className={`strobi-chat-panel glass-chrome ${hidden ? "!hidden" : ""} fixed inset-x-0 bottom-0 top-auto z-50 m-0 h-[85dvh] max-h-[85dvh] w-full max-w-none flex-col overflow-hidden rounded-t-[28px] border-t border-white/80 p-0 text-beat-ink shadow-[0_-12px_40px_rgba(92,29,36,0.22)] landscape:h-[95dvh] landscape:max-h-[95dvh] md:inset-auto md:bottom-6 md:right-6 md:h-[min(42rem,calc(100dvh-3rem))] md:max-h-none md:w-[26rem] md:rounded-3xl [&[open]]:flex [&:not([open])]:hidden`}>
+      <header className="shrink-0 border-b border-beat-gold/20 bg-white/65 px-4 pb-3 pt-2 sm:pt-4">
         {/* Mobile slide-up sheet pull handle */}
         <div aria-hidden="true" className="mx-auto mb-2 h-1 w-10 shrink-0 rounded-full bg-beat-maroon/20 md:hidden" />
 
